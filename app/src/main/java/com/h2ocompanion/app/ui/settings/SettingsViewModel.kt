@@ -14,7 +14,11 @@ import com.h2ocompanion.app.data.backup.ImportPreview
 import com.h2ocompanion.app.domain.ActivityLevel
 import com.h2ocompanion.app.domain.Climate
 import com.h2ocompanion.app.domain.GoalCalculator
+import com.h2ocompanion.app.domain.QuickAddDefaults
+import com.h2ocompanion.app.domain.QuickAddOption
+import com.h2ocompanion.app.domain.ReminderPlanner
 import com.h2ocompanion.app.domain.ReminderWindow
+import com.h2ocompanion.app.domain.ThemeMode
 import com.h2ocompanion.app.domain.UnitSystem
 import com.h2ocompanion.app.domain.UserSettings
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -103,12 +107,37 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
         applyChange { it.copy(unitSystem = units) }
     }
 
+    fun updateQuickAddOptions(options: List<QuickAddOption>, notificationQuickMl: Int) {
+        applyUiChange {
+            it.copy(
+                quickAddOptions = QuickAddDefaults.sanitize(options),
+                notificationQuickMl = notificationQuickMl
+                    .coerceIn(QuickAddDefaults.MIN_ML, QuickAddDefaults.MAX_ML),
+            )
+        }
+    }
+
+    fun setThemeMode(mode: ThemeMode) {
+        applyUiChange { it.copy(themeMode = mode) }
+    }
+
+    fun setDynamicColor(enabled: Boolean) {
+        applyUiChange { it.copy(dynamicColor = enabled) }
+    }
+
     fun setReminderEnabled(enabled: Boolean) {
         applyChange { it.copy(reminderEnabled = enabled) }
     }
 
     fun setReminderInterval(minutes: Int) {
-        applyChange { it.copy(reminderIntervalMinutes = minutes.coerceIn(30, 120)) }
+        applyChange {
+            it.copy(
+                reminderIntervalMinutes = minutes.coerceIn(
+                    ReminderPlanner.MIN_INTERVAL_MINUTES,
+                    ReminderPlanner.MAX_INTERVAL_MINUTES,
+                ),
+            )
+        }
     }
 
     fun setReminderWindow(startMinute: Int, endMinute: Int) {
@@ -224,6 +253,12 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
             container.userPreferences.update(transform)
             container.hydrationRepository.refreshTodayGoal()
             container.reminderScheduler.scheduleAll()
+        }
+    }
+
+    private fun applyUiChange(transform: (UserSettings) -> UserSettings) {
+        viewModelScope.launch {
+            container.userPreferences.update(transform)
         }
     }
 }

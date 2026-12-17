@@ -14,8 +14,8 @@ import androidx.core.content.ContextCompat
 import com.h2ocompanion.app.MainActivity
 import com.h2ocompanion.app.R
 import com.h2ocompanion.app.domain.Formatters
+import com.h2ocompanion.app.domain.QuickAddDefaults
 import com.h2ocompanion.app.domain.TodayData
-import com.h2ocompanion.app.domain.UnitSystem
 import com.h2ocompanion.app.domain.UserSettings
 
 class NotificationHelper(private val context: Context) {
@@ -59,7 +59,8 @@ class NotificationHelper(private val context: Context) {
             remaining <= 0 -> "You reached today's goal. Keep sipping if you're thirsty."
             else -> "You're ${Formatters.formatVolume(remaining, units)} away from today's goal."
         }
-        val quickMl = if (units == UnitSystem.IMPERIAL) 237 else 250
+        val quickMl = settings.notificationQuickMl
+            .coerceIn(QuickAddDefaults.MIN_ML, QuickAddDefaults.MAX_ML)
         val quickLabel = "Log ${Formatters.formatVolume(quickMl, units)}"
 
         val logIntent = Intent(context, NotificationActionReceiver::class.java)

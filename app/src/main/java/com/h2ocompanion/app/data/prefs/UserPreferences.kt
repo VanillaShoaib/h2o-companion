@@ -15,17 +15,25 @@ import androidx.datastore.preferences.preferencesDataStore
 import com.h2ocompanion.app.domain.ActivityLevel
 import com.h2ocompanion.app.domain.Climate
 import com.h2ocompanion.app.domain.GoalCalculator
+import com.h2ocompanion.app.domain.QuickAddDefaults
+import com.h2ocompanion.app.domain.QuickAddOption
+import com.h2ocompanion.app.domain.ReminderPlanner
+import com.h2ocompanion.app.domain.ThemeMode
 import com.h2ocompanion.app.domain.UnitSystem
 import com.h2ocompanion.app.domain.UserSettings
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.json.Json
 import java.io.IOException
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "h2o_companion_settings")
 
 class UserPreferences(private val context: Context) {
+
+    private val json = Json { ignoreUnknownKeys = true }
 
     private object Keys {
         val onboardingComplete = booleanPreferencesKey("onboarding_complete")
@@ -35,6 +43,8 @@ class UserPreferences(private val context: Context) {
         val climate = stringPreferencesKey("climate")
         val unitSystem = stringPreferencesKey("unit_system")
         val goalOverrideMl = intPreferencesKey("goal_override_ml")
+        val quickAddOptions = stringPreferencesKey("quick_add_options")
+        val notificationQuickMl = intPreferencesKey("notification_quick_ml")
         val reminderEnabled = booleanPreferencesKey("reminder_enabled")
         val reminderIntervalMinutes = intPreferencesKey("reminder_interval_minutes")
         val reminderStartMinute = intPreferencesKey("reminder_start_minute")
@@ -42,6 +52,8 @@ class UserPreferences(private val context: Context) {
         val snoozeMinutes = intPreferencesKey("snooze_minutes")
         val dailySummaryEnabled = booleanPreferencesKey("daily_summary_enabled")
         val dailySummaryMinute = intPreferencesKey("daily_summary_minute")
+        val themeMode = stringPreferencesKey("theme_mode")
+        val dynamicColor = booleanPreferencesKey("dynamic_color")
         val readArticleIds = stringSetPreferencesKey("read_article_ids")
     }
 
@@ -93,9 +105,14 @@ class UserPreferences(private val context: Context) {
             goalOverrideMl = preferences[Keys.goalOverrideMl]
                 ?.takeIf { it >= 1_000 }
                 ?.let(GoalCalculator::normalizeManualGoal),
+            quickAddOptions = decodeQuickAddOptions(preferences[Keys.quickAddOptions]),
+            notificationQuickMl = (preferences[Keys.notificationQuickMl]
+                ?: defaults.notificationQuickMl)
+                .coerceIn(QuickAddDefaults.MIN_ML, QuickAddDefaults.MAX_ML),
             reminderEnabled = preferences[Keys.reminderEnabled] ?: defaults.reminderEnabled,
             reminderIntervalMinutes = (preferences[Keys.reminderIntervalMinutes]
-                ?: defaults.reminderIntervalMinutes).coerceIn(30, 120),
+                ?: defaults.reminderIntervalMinutes)
+                .coerceIn(ReminderPlanner.MIN_INTERVAL_MINUTES, ReminderPlanner.MAX_INTERVAL_MINUTES),
             reminderStartMinute = (preferences[Keys.reminderStartMinute]
                 ?: defaults.reminderStartMinute).coerceIn(0, 1_439),
             reminderEndMinute = (preferences[Keys.reminderEndMinute]
@@ -105,6 +122,10 @@ class UserPreferences(private val context: Context) {
                 ?: defaults.dailySummaryEnabled,
             dailySummaryMinute = (preferences[Keys.dailySummaryMinute]
                 ?: defaults.dailySummaryMinute).coerceIn(0, 1_439),
+            themeMode = preferences[Keys.themeMode]
+                ?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() }
+                ?: defaults.themeMode,
+            dynamicColor = preferences[Keys.dynamicColor] ?: defaults.dynamicColor,
             readArticleIds = preferences[Keys.readArticleIds] ?: emptySet(),
         )
     }
@@ -117,6 +138,8 @@ class UserPreferences(private val context: Context) {
         preferences[Keys.climate] = settings.climate.name
         preferences[Keys.unitSystem] = settings.unitSystem.name
         preferences[Keys.goalOverrideMl] = settings.goalOverrideMl ?: 0
+        preferences[Keys.quickAddOptions] = encodeQuickAddOptions(settings.quickAddOptions)
+        preferences[Keys.notificationQuickMl] = settings.notificationQuickMl
         preferences[Keys.reminderEnabled] = settings.reminderEnabled
         preferences[Keys.reminderIntervalMinutes] = settings.reminderIntervalMinutes
         preferences[Keys.reminderStartMinute] = settings.reminderStartMinute
@@ -124,6 +147,22 @@ class UserPreferences(private val context: Context) {
         preferences[Keys.snoozeMinutes] = UserSettings.SNOOZE_MINUTES
         preferences[Keys.dailySummaryEnabled] = settings.dailySummaryEnabled
         preferences[Keys.dailySummaryMinute] = settings.dailySummaryMinute
+        preferences[Keys.themeMode] = settings.themeMode.name
+        preferences[Keys.dynamicColor] = settings.dynamicColor
         preferences[Keys.readArticleIds] = settings.readArticleIds
+    }
+
+    private fun encodeQuickAddOptions(options: List<QuickAddOption>): String =
+        json.encodeToString(
+            ListSerializer(QuickAddOption.serializer()),
+            QuickAddDefaults.sanitize(options),
+        )
+
+    private fun decodeQuickAddOptions(raw: String?): List<QuickAddOption> {
+        if (raw.isNullOrBlank()) return QuickAddDefaults.OPTIONS
+        val decoded = runCatching {
+            json.decodeFromString(ListSerializer(QuickAddOption.serializer()), raw)
+        }.getOrNull() ?: return QuickAddDefaults.OPTIONS
+        return QuickAddDefaults.sanitize(decoded)
     }
 }

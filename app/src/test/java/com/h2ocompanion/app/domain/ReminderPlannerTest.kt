@@ -78,6 +78,28 @@ class ReminderPlannerTest {
     }
 
     @Test
+    fun customIntervalIsUsedExactly() {
+        val next = ReminderPlanner.nextReminder(
+            now = LocalDateTime.of(2026, 1, 1, 9, 30),
+            start = start,
+            end = end,
+            intervalMinutes = 75,
+        )
+        assertEquals(LocalDateTime.of(2026, 1, 1, 10, 45), next)
+    }
+
+    @Test
+    fun intervalIsClampedToTwoHours() {
+        val next = ReminderPlanner.nextReminder(
+            now = LocalDateTime.of(2026, 1, 1, 9, 30),
+            start = start,
+            end = end,
+            intervalMinutes = 999,
+        )
+        assertEquals(LocalDateTime.of(2026, 1, 1, 10, 0), next)
+    }
+
+    @Test
     fun firstReminderAfterGoalUsesNextWindow() {
         val next = ReminderPlanner.firstReminderOfNextWindow(
             now = LocalDateTime.of(2026, 1, 1, 20, 0),

@@ -15,8 +15,17 @@ class FormattersTest {
     }
 
     @Test
-    fun durationUsesHoursAndMinutes() {
+    fun durationUsesHoursAndHoursAndMinutes() {
         assertEquals("13 hr", Formatters.formatDuration(13 * 60))
+        assertEquals("1 hr", Formatters.formatDuration(60))
         assertEquals("1 hr 30 min", Formatters.formatDuration(90))
+    }
+
+    @Test
+    fun volumeInputUsesPlainNumbersForEditing() {
+        assertEquals("240", Formatters.volumeInputValue(240, UnitSystem.METRIC))
+        assertEquals("8.1", Formatters.volumeInputValue(240, UnitSystem.IMPERIAL))
+        assertEquals(240, Formatters.parseVolumeInput("8.1", UnitSystem.IMPERIAL))
+        assertEquals(250, Formatters.parseVolumeInput("250", UnitSystem.METRIC))
     }
 }

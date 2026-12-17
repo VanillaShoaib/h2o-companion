@@ -7,6 +7,8 @@ import com.h2ocompanion.app.data.local.DailyGoalEntity
 import com.h2ocompanion.app.data.local.WaterEntryEntity
 import com.h2ocompanion.app.data.prefs.UserPreferences
 import com.h2ocompanion.app.domain.Formatters
+import com.h2ocompanion.app.domain.QuickAddDefaults
+import com.h2ocompanion.app.domain.ThemeMode
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -141,11 +143,29 @@ class BackupManager(
             require(goal.epochDay in 0..100_000) { "A daily goal has an invalid date." }
         }
         require(backup.settings.weightKg in 20.0..300.0) { "The profile weight is out of range." }
+        require(backup.settings.quickAddOptions.size in 1..QuickAddDefaults.MAX_OPTIONS) {
+            "The quick add list is invalid."
+        }
+        backup.settings.quickAddOptions.forEach { option ->
+            require(
+                option.label.isNotBlank() &&
+                    option.label.length <= QuickAddDefaults.MAX_LABEL_LENGTH,
+            ) { "A quick add label is invalid." }
+            require(option.amountMl in QuickAddDefaults.MIN_ML..QuickAddDefaults.MAX_ML) {
+                "A quick add amount is invalid."
+            }
+        }
+        require(backup.settings.notificationQuickMl in QuickAddDefaults.MIN_ML..QuickAddDefaults.MAX_ML) {
+            "The notification quick log amount is invalid."
+        }
         require(backup.settings.reminderIntervalMinutes in 30..120) { "The reminder interval is invalid." }
         require(backup.settings.reminderStartMinute in 0..1_439) { "The reminder start time is invalid." }
         require(backup.settings.reminderEndMinute in 0..1_439) { "The reminder end time is invalid." }
         require(backup.settings.reminderEndMinute != backup.settings.reminderStartMinute) {
             "The reminder window must use two different times."
+        }
+        require(runCatching { ThemeMode.valueOf(backup.settings.themeMode) }.isSuccess) {
+            "The theme setting is invalid."
         }
     }
 

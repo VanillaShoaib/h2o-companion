@@ -1,6 +1,7 @@
 package com.h2ocompanion.app.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -41,12 +42,14 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.h2ocompanion.app.AppContainer
 import com.h2ocompanion.app.R
+import com.h2ocompanion.app.domain.ThemeMode
 import com.h2ocompanion.app.domain.UserSettings
 import com.h2ocompanion.app.ui.insights.InsightsScreen
 import com.h2ocompanion.app.ui.learn.ArticleDetailScreen
 import com.h2ocompanion.app.ui.learn.LearnScreen
 import com.h2ocompanion.app.ui.onboarding.OnboardingScreen
 import com.h2ocompanion.app.ui.settings.SettingsScreen
+import com.h2ocompanion.app.ui.theme.H2OTheme
 import com.h2ocompanion.app.ui.today.TodayScreen
 
 private object Routes {
@@ -76,11 +79,26 @@ fun H2OApp(container: AppContainer) {
     val settings by container.userPreferences.settings.collectAsStateWithLifecycle<UserSettings?>(
         initialValue = null,
     )
+    val darkTheme = when (settings?.themeMode ?: ThemeMode.SYSTEM) {
+        ThemeMode.SYSTEM -> isSystemInDarkTheme()
+        ThemeMode.LIGHT -> false
+        ThemeMode.DARK -> true
+    }
 
-    when {
-        settings == null -> LoadingScreen()
-        settings?.onboardingComplete != true -> OnboardingScreen(container)
-        else -> MainScaffold(container)
+    H2OTheme(
+        darkTheme = darkTheme,
+        dynamicColor = settings?.dynamicColor ?: true,
+    ) {
+        Surface(
+            modifier = Modifier.fillMaxSize(),
+            color = MaterialTheme.colorScheme.background,
+        ) {
+            when {
+                settings == null -> LoadingScreen()
+                settings?.onboardingComplete != true -> OnboardingScreen(container)
+                else -> MainScaffold(container)
+            }
+        }
     }
 }
 

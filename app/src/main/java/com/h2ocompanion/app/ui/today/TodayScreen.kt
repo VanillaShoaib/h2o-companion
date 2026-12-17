@@ -108,11 +108,7 @@ fun TodayScreen(
     val today = state.today
     val settings = state.settings
     val units = settings.unitSystem
-    val presets = if (units == UnitSystem.METRIC) {
-        listOf(200, 250, 500)
-    } else {
-        listOf(237, 355, 473)
-    }
+    val quickAddOptions = settings.quickAddOptions
 
     fun showUndoSnackbar(entry: WaterEntry) {
         scope.launch {
@@ -314,16 +310,24 @@ fun TodayScreen(
 
                 item {
                     Column {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            presets.forEach { amount ->
-                                QuickAddButton(
-                                    label = Formatters.formatVolume(amount, units),
-                                    onClick = { viewModel.addWater(amount) },
-                                    modifier = Modifier.weight(1f),
-                                )
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            quickAddOptions.chunked(2).forEach { rowOptions ->
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                ) {
+                                    rowOptions.forEach { option ->
+                                        QuickAddButton(
+                                            label = option.label,
+                                            amountLabel = Formatters.formatVolume(option.amountMl, units),
+                                            onClick = { viewModel.addWater(option.amountMl) },
+                                            modifier = Modifier.weight(1f),
+                                        )
+                                    }
+                                    if (rowOptions.size == 1) {
+                                        Spacer(Modifier.weight(1f))
+                                    }
+                                }
                             }
                         }
                         Spacer(Modifier.height(6.dp))

@@ -13,15 +13,15 @@ There is also a small website here: [https://vanillashoaib.github.io/h2o-compani
 ## What it does
 
 - Calculates a daily water goal from your weight, activity level, climate, and active hours. You can also set the goal yourself, from 1,000 to 6,000 ml.
-- Sends local reminders every 30 to 120 minutes during your active window. Windows can cross midnight, for example 7:00 AM to 12:00 AM.
-- Lets you log water from the app or straight from the notification. Snooze is fixed at 15 minutes.
+- Sends local reminders on a preset or custom interval from 30 to 120 minutes during your active window. Windows can cross midnight, for example 7:00 AM to 12:00 AM.
+- Lets you log water with your own quick add buttons, such as 1 cup, 1 glass, or a custom bottle size. You can also choose the amount used by the notification button. Snooze is fixed at 15 minutes.
 - Holds reminders for a while after you log a drink, and stops them for the rest of the day once you reach your goal.
 - Shows a 60 day history in Insights.
 - Has an optional daily summary notification.
 - Includes 8 offline articles with sources and 24 tips.
 - Exports and imports your data as a JSON file.
 - Has no accounts, ads, analytics, or `INTERNET` permission.
-- Uses Material 3, supports dark mode, and follows Android 12+ dynamic colors.
+- Uses Material 3, with System, Light, and Dark themes, plus an optional dynamic color setting on Android 12+.
 
 ## AI disclosure
 
@@ -109,4 +109,4 @@ MIT License. See [LICENSE](LICENSE).
 - Package: `com.h2ocompanion.app`
 - Minimum SDK: 26
 - Compile and target SDK: 36
-- Version: 1.0.0
+- Version: 1.1.0

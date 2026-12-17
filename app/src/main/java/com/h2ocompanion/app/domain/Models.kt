@@ -1,5 +1,6 @@
 package com.h2ocompanion.app.domain
 
+import kotlinx.serialization.Serializable
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
@@ -31,6 +32,45 @@ enum class UnitSystem {
     IMPERIAL,
 }
 
+enum class ThemeMode(val label: String) {
+    SYSTEM("System"),
+    LIGHT("Light"),
+    DARK("Dark"),
+}
+
+@Serializable
+data class QuickAddOption(
+    val label: String,
+    val amountMl: Int,
+)
+
+object QuickAddDefaults {
+    const val MIN_ML = 10
+    const val MAX_ML = 5_000
+    const val MAX_OPTIONS = 6
+    const val MAX_LABEL_LENGTH = 24
+    const val NOTIFICATION_ML = 250
+
+    val OPTIONS = listOf(
+        QuickAddOption("1 cup", 240),
+        QuickAddOption("1 glass", 250),
+        QuickAddOption("Small bottle", 500),
+        QuickAddOption("Large bottle", 750),
+    )
+
+    fun sanitize(options: List<QuickAddOption>): List<QuickAddOption> {
+        val cleaned = options.mapNotNull { option ->
+            val label = option.label.trim().take(MAX_LABEL_LENGTH)
+            if (label.isBlank() || option.amountMl !in MIN_ML..MAX_ML) {
+                null
+            } else {
+                QuickAddOption(label = label, amountMl = option.amountMl)
+            }
+        }.take(MAX_OPTIONS)
+        return cleaned.ifEmpty { OPTIONS }
+    }
+}
+
 object ReminderWindow {
     const val MINUTES_PER_DAY = 24 * 60
 
@@ -58,6 +98,8 @@ data class UserSettings(
     val climate: Climate = Climate.TEMPERATE,
     val unitSystem: UnitSystem = UnitSystem.METRIC,
     val goalOverrideMl: Int? = null,
+    val quickAddOptions: List<QuickAddOption> = QuickAddDefaults.OPTIONS,
+    val notificationQuickMl: Int = QuickAddDefaults.NOTIFICATION_ML,
     val reminderEnabled: Boolean = false,
     val reminderIntervalMinutes: Int = 60,
     val reminderStartMinute: Int = 8 * 60,
@@ -65,6 +107,8 @@ data class UserSettings(
     val snoozeMinutes: Int = 15,
     val dailySummaryEnabled: Boolean = true,
     val dailySummaryMinute: Int = 20 * 60 + 30,
+    val themeMode: ThemeMode = ThemeMode.SYSTEM,
+    val dynamicColor: Boolean = true,
     val readArticleIds: Set<String> = emptySet(),
 ) {
     val reminderStart: LocalTime get() = LocalTime.of(reminderStartMinute / 60, reminderStartMinute % 60)

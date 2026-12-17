@@ -131,11 +131,13 @@ fun QuickAddButton(
     label: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    amountLabel: String? = null,
 ) {
     FilledTonalButton(
         onClick = onClick,
-        modifier = modifier.height(58.dp),
+        modifier = modifier.height(if (amountLabel == null) 58.dp else 66.dp),
         shape = MaterialTheme.shapes.medium,
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp),
     ) {
         Icon(
             imageVector = Icons.Rounded.Add,
@@ -143,11 +145,23 @@ fun QuickAddButton(
             modifier = Modifier.size(18.dp),
         )
         Spacer(Modifier.width(5.dp))
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelLarge,
-            maxLines = 1,
-        )
+        Column {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelLarge,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            if (amountLabel != null) {
+                Text(
+                    text = amountLabel,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.78f),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
     }
 }
 

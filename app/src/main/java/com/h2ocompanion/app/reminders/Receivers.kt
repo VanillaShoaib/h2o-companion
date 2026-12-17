@@ -95,7 +95,10 @@ class NotificationActionReceiver : BroadcastReceiver() {
                 }
                 when (intent.action) {
                     ACTION_LOG_WATER -> {
-                        val amount = intent.getIntExtra(EXTRA_AMOUNT_ML, 250).coerceIn(1, 5_000)
+                        val amount = intent.getIntExtra(
+                            EXTRA_AMOUNT_ML,
+                            settings.notificationQuickMl,
+                        ).coerceIn(1, 5_000)
                         container.hydrationRepository.addWater(amount, "notification")
                         container.notificationHelper.cancelReminder()
                         container.reminderScheduler.rescheduleAfterIntake(settings)

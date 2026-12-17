@@ -25,19 +25,25 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AccessTime
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.DeleteForever
+import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.FileDownload
 import androidx.compose.material.icons.rounded.FileUpload
+import androidx.compose.material.icons.rounded.LocalDrink
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.NotificationsActive
+import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.WaterDrop
 import androidx.compose.material3.AlertDialog
@@ -48,6 +54,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -64,6 +71,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -76,6 +84,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.app.NotificationManagerCompat
@@ -91,10 +100,14 @@ import com.h2ocompanion.app.domain.ActivityLevel
 import com.h2ocompanion.app.domain.Climate
 import com.h2ocompanion.app.domain.Formatters
 import com.h2ocompanion.app.domain.GoalCalculator
+import com.h2ocompanion.app.domain.QuickAddDefaults
+import com.h2ocompanion.app.domain.QuickAddOption
 import com.h2ocompanion.app.domain.ReminderWindow
+import com.h2ocompanion.app.domain.ThemeMode
 import com.h2ocompanion.app.domain.UnitSystem
 import com.h2ocompanion.app.domain.UserSettings
 import com.h2ocompanion.app.ui.components.H2OTimePickerDialog
+import com.h2ocompanion.app.ui.components.ReminderIntervalSelector
 import com.h2ocompanion.app.ui.tryStartActivity
 import java.time.LocalDate
 import kotlin.math.roundToInt
@@ -107,6 +120,7 @@ fun SettingsScreen(factory: androidx.lifecycle.ViewModelProvider.Factory) {
     val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
     var showProfileDialog by remember { mutableStateOf(false) }
+    var showQuickAddDialog by remember { mutableStateOf(false) }
     var showResetDialog by remember { mutableStateOf(false) }
 
     val notificationPermissionLauncher = rememberLauncherForActivityResult(
@@ -205,6 +219,21 @@ fun SettingsScreen(factory: androidx.lifecycle.ViewModelProvider.Factory) {
             }
 
             item {
+                QuickAddCard(
+                    settings = settings,
+                    onEdit = { showQuickAddDialog = true },
+                )
+            }
+
+            item {
+                AppearanceCard(
+                    settings = settings,
+                    onThemeChange = viewModel::setThemeMode,
+                    onDynamicColorChange = viewModel::setDynamicColor,
+                )
+            }
+
+            item {
                 PermissionsCard(
                     notificationsEnabled = state.notificationsEnabled,
                     exactAlarmsEnabled = state.exactAlarmsEnabled,
@@ -256,6 +285,17 @@ fun SettingsScreen(factory: androidx.lifecycle.ViewModelProvider.Factory) {
             onSave = { name, weight, activity, climate, unitSystem ->
                 viewModel.updateProfile(name, weight, activity, climate, unitSystem)
                 showProfileDialog = false
+            },
+        )
+    }
+
+    if (showQuickAddDialog) {
+        QuickAddDialog(
+            settings = settings,
+            onDismiss = { showQuickAddDialog = false },
+            onSave = { options, notificationQuickMl ->
+                viewModel.updateQuickAddOptions(options, notificationQuickMl)
+                showQuickAddDialog = false
             },
         )
     }
@@ -470,15 +510,10 @@ private fun RemindersCard(
             Spacer(Modifier.height(14.dp))
             Text("Every", style = MaterialTheme.typography.labelLarge)
             Spacer(Modifier.height(6.dp))
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf(30, 45, 60, 90, 120).forEach { minutes ->
-                    FilterChip(
-                        selected = settings.reminderIntervalMinutes == minutes,
-                        onClick = { onIntervalChange(minutes) },
-                        label = { Text(if (minutes < 60) "$minutes min" else "${minutes / 60} hr") },
-                    )
-                }
-            }
+            ReminderIntervalSelector(
+                selectedMinutes = settings.reminderIntervalMinutes,
+                onSelect = onIntervalChange,
+            )
         }
 
         Spacer(Modifier.height(14.dp))
@@ -601,6 +636,106 @@ private fun RemindersCard(
                 pickerTarget = null
             },
         )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun QuickAddCard(
+    settings: UserSettings,
+    onEdit: () -> Unit,
+) {
+    val units = settings.unitSystem
+    SettingsSection(
+        title = "Quick add",
+        icon = Icons.Rounded.LocalDrink,
+    ) {
+        Text(
+            "Buttons on Today",
+            style = MaterialTheme.typography.labelLarge,
+        )
+        Spacer(Modifier.height(8.dp))
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            settings.quickAddOptions.forEach { option ->
+                Surface(
+                    shape = MaterialTheme.shapes.small,
+                    color = MaterialTheme.colorScheme.surface,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                ) {
+                    Column(modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp)) {
+                        Text(option.label, style = MaterialTheme.typography.titleSmall)
+                        Text(
+                            Formatters.formatVolume(option.amountMl, units),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
+        }
+        Spacer(Modifier.height(14.dp))
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f))
+        Spacer(Modifier.height(12.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text("Notification button", style = MaterialTheme.typography.titleSmall)
+                Text(
+                    "Logs ${Formatters.formatVolume(settings.notificationQuickMl, units)} from reminders.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            OutlinedButton(onClick = onEdit) {
+                Icon(Icons.Rounded.Edit, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.size(6.dp))
+                Text("Edit")
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun AppearanceCard(
+    settings: UserSettings,
+    onThemeChange: (ThemeMode) -> Unit,
+    onDynamicColorChange: (Boolean) -> Unit,
+) {
+    SettingsSection(
+        title = "Appearance",
+        icon = Icons.Rounded.Palette,
+    ) {
+        Text("Theme", style = MaterialTheme.typography.labelLarge)
+        Spacer(Modifier.height(6.dp))
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ThemeMode.entries.forEach { mode ->
+                FilterChip(
+                    selected = settings.themeMode == mode,
+                    onClick = { onThemeChange(mode) },
+                    label = { Text(mode.label) },
+                )
+            }
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            Spacer(Modifier.height(12.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text("Dynamic colors", style = MaterialTheme.typography.titleSmall)
+                    Text(
+                        "Use colors from your wallpaper.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Switch(
+                    checked = settings.dynamicColor,
+                    onCheckedChange = onDynamicColorChange,
+                )
+            }
+        }
     }
 }
 
@@ -829,6 +964,243 @@ private fun SettingsTimeButton(
             Text(Formatters.formatTime(minute), style = MaterialTheme.typography.titleSmall)
         }
     }
+}
+
+private data class QuickAddDraft(
+    val label: String,
+    val amountText: String,
+)
+
+@Composable
+private fun QuickAddDialog(
+    settings: UserSettings,
+    onDismiss: () -> Unit,
+    onSave: (List<QuickAddOption>, Int) -> Unit,
+) {
+    val units = settings.unitSystem
+    val unitLabel = Formatters.volumeUnit(units)
+    val drafts = remember(settings.quickAddOptions, units) {
+        mutableStateListOf<QuickAddDraft>().apply {
+            settings.quickAddOptions.forEach { option ->
+                add(
+                    QuickAddDraft(
+                        label = option.label,
+                        amountText = Formatters.volumeInputValue(option.amountMl, units),
+                    ),
+                )
+            }
+        }
+    }
+    var notificationAmount by rememberSaveable(settings.notificationQuickMl, units) {
+        mutableStateOf(Formatters.volumeInputValue(settings.notificationQuickMl, units))
+    }
+    var error by remember { mutableStateOf<String?>(null) }
+
+    fun resetDefaults() {
+        drafts.clear()
+        QuickAddDefaults.OPTIONS.forEach { option ->
+            drafts.add(
+                QuickAddDraft(
+                    label = option.label,
+                    amountText = Formatters.volumeInputValue(option.amountMl, units),
+                ),
+            )
+        }
+        notificationAmount = Formatters.volumeInputValue(QuickAddDefaults.NOTIFICATION_ML, units)
+        error = null
+    }
+
+    fun save() {
+        val options = mutableListOf<QuickAddOption>()
+        var problem: String? = null
+        for (draft in drafts) {
+            val label = draft.label.trim()
+            if (label.isBlank()) {
+                problem = "Give every quick add button a label."
+                break
+            }
+            if (label.length > QuickAddDefaults.MAX_LABEL_LENGTH) {
+                problem = "Keep labels to ${QuickAddDefaults.MAX_LABEL_LENGTH} characters or fewer."
+                break
+            }
+            val amountMl = Formatters.parseVolumeInput(draft.amountText, units)
+            if (amountMl == null ||
+                amountMl !in QuickAddDefaults.MIN_ML..QuickAddDefaults.MAX_ML
+            ) {
+                problem = "Amounts must be between " +
+                    "${Formatters.formatVolume(QuickAddDefaults.MIN_ML, units)} and " +
+                    "${Formatters.formatVolume(QuickAddDefaults.MAX_ML, units)}."
+                break
+            }
+            options.add(QuickAddOption(label = label, amountMl = amountMl))
+        }
+
+        val notificationAmountMl = Formatters.parseVolumeInput(notificationAmount, units)
+        if (problem == null &&
+            (notificationAmountMl == null ||
+                notificationAmountMl !in QuickAddDefaults.MIN_ML..QuickAddDefaults.MAX_ML)
+        ) {
+            problem = "Choose a notification amount between " +
+                "${Formatters.formatVolume(QuickAddDefaults.MIN_ML, units)} and " +
+                "${Formatters.formatVolume(QuickAddDefaults.MAX_ML, units)}."
+        }
+
+        if (problem != null) {
+            error = problem
+            return
+        }
+        onSave(options, notificationAmountMl ?: QuickAddDefaults.NOTIFICATION_ML)
+    }
+
+    val notificationPreview = Formatters.parseVolumeInput(notificationAmount, units)
+        ?.takeIf { it in QuickAddDefaults.MIN_ML..QuickAddDefaults.MAX_ML }
+        ?.let { "Shown as Log ${Formatters.formatVolume(it, units)}" }
+        ?: "Enter a valid amount."
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Quick add options") },
+        text = {
+            Column(
+                modifier = Modifier
+                    .verticalScroll(rememberScrollState())
+                    .fillMaxWidth(),
+            ) {
+                Text(
+                    "These buttons appear on Today. Amounts are in $unitLabel.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Spacer(Modifier.height(10.dp))
+                drafts.forEachIndexed { index, draft ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        OutlinedTextField(
+                            value = draft.label,
+                            onValueChange = { value ->
+                                drafts[index] = drafts[index].copy(
+                                    label = value.take(QuickAddDefaults.MAX_LABEL_LENGTH),
+                                )
+                                error = null
+                            },
+                            label = { Text("Label") },
+                            singleLine = true,
+                            modifier = Modifier.weight(1f),
+                        )
+                        OutlinedTextField(
+                            value = draft.amountText,
+                            onValueChange = { value ->
+                                drafts[index] = drafts[index].copy(
+                                    amountText = filterAmountInput(value),
+                                )
+                                error = null
+                            },
+                            label = { Text(unitLabel) },
+                            singleLine = true,
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                            modifier = Modifier.width(88.dp),
+                        )
+                        IconButton(
+                            onClick = {
+                                drafts.removeAt(index)
+                                error = null
+                            },
+                            enabled = drafts.size > 1,
+                        ) {
+                            Icon(
+                                Icons.Rounded.DeleteOutline,
+                                contentDescription = "Remove ${draft.label.ifBlank { "option" }}",
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(8.dp))
+                }
+                if (drafts.size < QuickAddDefaults.MAX_OPTIONS) {
+                    TextButton(
+                        onClick = {
+                            drafts.add(
+                                QuickAddDraft(
+                                    label = "Water",
+                                    amountText = Formatters.volumeInputValue(
+                                        QuickAddDefaults.NOTIFICATION_ML,
+                                        units,
+                                    ),
+                                ),
+                            )
+                            error = null
+                        },
+                    ) {
+                        Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.size(4.dp))
+                        Text("Add option")
+                    }
+                }
+                Spacer(Modifier.height(4.dp))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f))
+                Spacer(Modifier.height(12.dp))
+                Text("Notification button", style = MaterialTheme.typography.titleSmall)
+                Text(
+                    "The quick log button on reminder notifications.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Spacer(Modifier.height(8.dp))
+                OutlinedTextField(
+                    value = notificationAmount,
+                    onValueChange = { value ->
+                        notificationAmount = filterAmountInput(value)
+                        error = null
+                    },
+                    label = { Text("Amount ($unitLabel)") },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Text(
+                    notificationPreview,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 4.dp),
+                )
+                error?.let { message ->
+                    Text(
+                        message,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.padding(top = 8.dp),
+                    )
+                }
+                Spacer(Modifier.height(4.dp))
+                TextButton(onClick = { resetDefaults() }) {
+                    Text("Reset to defaults")
+                }
+            }
+        },
+        confirmButton = {
+            Button(onClick = { save() }) { Text("Save") }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text("Cancel") }
+        },
+    )
+}
+
+private fun filterAmountInput(raw: String): String {
+    val builder = StringBuilder()
+    var hasSeparator = false
+    raw.forEach { char ->
+        when {
+            char.isDigit() -> builder.append(char)
+            (char == '.' || char == ',') && !hasSeparator -> {
+                hasSeparator = true
+                builder.append(char)
+            }
+        }
+    }
+    return builder.take(7).toString()
 }
 
 @OptIn(ExperimentalLayoutApi::class)

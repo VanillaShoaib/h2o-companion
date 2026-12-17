@@ -39,6 +39,27 @@ object Formatters {
     fun fromDisplayVolume(value: Double, units: UnitSystem): Int =
         if (units == UnitSystem.METRIC) value.roundToInt() else (value * ML_PER_OZ).roundToInt()
 
+    fun volumeInputValue(ml: Int, units: UnitSystem): String {
+        return when (units) {
+            UnitSystem.METRIC -> ml.toString()
+            UnitSystem.IMPERIAL -> {
+                val oz = ml / ML_PER_OZ
+                val rounded = kotlin.math.round(oz * 10.0) / 10.0
+                if (rounded == rounded.toInt().toDouble()) {
+                    rounded.toInt().toString()
+                } else {
+                    String.format(Locale.US, "%.1f", rounded)
+                }
+            }
+        }
+    }
+
+    fun parseVolumeInput(text: String, units: UnitSystem): Int? {
+        val value = text.trim().replace(',', '.').toDoubleOrNull() ?: return null
+        if (!value.isFinite() || value <= 0.0) return null
+        return fromDisplayVolume(value, units)
+    }
+
     fun weightValue(kg: Double, units: UnitSystem): String {
         val value = if (units == UnitSystem.METRIC) kg else kg / KG_PER_LB
         return String.format(Locale.getDefault(), "%.1f", value)

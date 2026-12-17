@@ -91,6 +91,7 @@ import com.h2ocompanion.app.domain.UnitSystem
 import com.h2ocompanion.app.domain.UserSettings
 import com.h2ocompanion.app.ui.components.H2OTimePickerDialog
 import com.h2ocompanion.app.ui.components.HydrationRing
+import com.h2ocompanion.app.ui.components.ReminderIntervalSelector
 import com.h2ocompanion.app.ui.tryStartActivity
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
@@ -785,15 +786,10 @@ private fun ReminderStep(
                 Spacer(Modifier.height(16.dp))
                 Text("Remind me every", style = MaterialTheme.typography.titleSmall)
                 Spacer(Modifier.height(8.dp))
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf(30, 45, 60, 90, 120).forEach { minutes ->
-                        FilterChip(
-                            selected = intervalMinutes == minutes,
-                            onClick = { onIntervalChange(minutes) },
-                            label = { Text(if (minutes < 60) "$minutes min" else "${minutes / 60} hr") },
-                        )
-                    }
-                }
+                ReminderIntervalSelector(
+                    selectedMinutes = intervalMinutes,
+                    onSelect = onIntervalChange,
+                )
             }
 
             Spacer(Modifier.height(16.dp))
