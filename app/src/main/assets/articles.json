@@ -1,0 +1,327 @@
+[
+  {
+    "id": "hydration-basics",
+    "title": "Why water matters more than you think",
+    "category": "Basics",
+    "readMinutes": 4,
+    "summary": "Water supports nearly every system in your body. Here is what it does, how your body balances it, and why a steady routine matters more than a perfect number.",
+    "sections": [
+      {
+        "heading": "Every cell depends on water",
+        "body": "Water is the largest single component of the human body. It helps carry nutrients, supports digestion, cushions joints, and plays a central role in regulating temperature. Even mild dehydration can affect energy, concentration, and how you feel during everyday activity.\n\nThe amount of water in your body changes constantly through breathing, sweating, urine, and digestion. Your body works hard to keep that balance steady, but it needs regular fluid intake to replace what is lost."
+      },
+      {
+        "heading": "Your body has a built-in balance system",
+        "body": "Thirst is one signal, but it is not the only one. Your kidneys adjust how concentrated your urine is, and hormones help your body hold on to water when supplies are low. Urine colour, thirst, and how often you urinate can all offer clues about your fluid status.\n\nThirst can become less noticeable with age, during illness, or when you are very focused. That is one reason a gentle routine can help, especially for older adults or people who regularly forget to drink."
+      },
+      {
+        "heading": "More is not always better",
+        "body": "Drinking enough is useful; drinking extreme amounts very quickly is not. In rare cases, drinking far more water than your kidneys can handle can dilute sodium in the blood to dangerous levels. Spread fluids through the day and follow medical advice if you have been told to restrict fluids."
+      }
+    ],
+    "takeaways": [
+      "Water supports temperature control, digestion, joints, and nutrient transport.",
+      "Thirst and urine colour are useful everyday clues, not perfect measurements.",
+      "Steady intake through the day is more comfortable than catching up all at once.",
+      "People with fluid restrictions should follow their clinician's advice."
+    ],
+    "sources": [
+      {
+        "title": "Drinking-water fact sheet",
+        "publisher": "World Health Organization",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/drinking-water"
+      },
+      {
+        "title": "Water, drinks and hydration",
+        "publisher": "NHS",
+        "url": "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/water-drinks-nutrition/"
+      }
+    ]
+  },
+  {
+    "id": "how-much-water",
+    "title": "How much water do you actually need?",
+    "category": "Basics",
+    "readMinutes": 5,
+    "summary": "Hydration needs vary with body size, activity, climate, food, and health. Learn how to use a general estimate without treating it as a rigid rule.",
+    "sections": [
+      {
+        "heading": "There is no single perfect number",
+        "body": "Public health guidance often gives a range rather than one exact target. The European Food Safety Authority, for example, describes adequate daily water intake for adults as about 2.0 litres for women and 2.5 litres for men in moderate conditions, including water from food and other drinks. The NHS commonly suggests 6 to 8 glasses a day as a general guide.\n\nThose figures are starting points for healthy adults. They are not prescriptions, and they do not account for every individual circumstance."
+      },
+      {
+        "heading": "What changes the estimate",
+        "body": "Body size, physical activity, sweat losses, hot or humid weather, high altitude, pregnancy, breastfeeding, illness, and some medications can all change fluid needs. Food also contributes: soups, fruit, vegetables, yoghurt, and many other foods contain water.\n\nA useful approach is to start with a reasonable estimate, then adjust based on thirst, urine colour, energy, sweat, and your clinician's advice. If you feel thirsty, that is a signal worth responding to."
+      },
+      {
+        "heading": "How this app makes its estimate",
+        "body": "H₂O Companion uses a simple starting formula: body weight in kilograms multiplied by 35 ml, then adds adjustments for activity level, climate, and the length of your active window. The result is rounded and kept within a broad range. It is intentionally an estimate, not a medical calculation.\n\nYou can override the goal at any time. The app saves a goal for each day, so changing your profile later does not rewrite the goals attached to your past entries."
+      },
+      {
+        "heading": "When the estimate should not be used",
+        "body": "People with heart, kidney, or liver conditions, and anyone advised to limit fluids, should not use a generic hydration target. The same applies when a clinician has given a specific fluid plan. In those situations, follow the plan you were given."
+      }
+    ],
+    "takeaways": [
+      "General guidance is a range, not a universal prescription.",
+      "Food, activity, climate, illness, and medical conditions all affect needs.",
+      "Use thirst and urine colour as everyday feedback alongside your goal.",
+      "Follow medical advice if you have a fluid restriction or a relevant condition."
+    ],
+    "sources": [
+      {
+        "title": "Scientific opinion on dietary reference values for water",
+        "publisher": "European Food Safety Authority",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/1459"
+      },
+      {
+        "title": "Water, drinks and hydration",
+        "publisher": "NHS",
+        "url": "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/water-drinks-nutrition/"
+      }
+    ]
+  },
+  {
+    "id": "dehydration-signs",
+    "title": "Reading the early signs of dehydration",
+    "category": "Everyday",
+    "readMinutes": 4,
+    "summary": "Thirst, a dry mouth, dark urine, and tiredness can show up before dehydration becomes serious. Know the early clues and the warning signs that need urgent help.",
+    "sections": [
+      {
+        "heading": "Early clues are often subtle",
+        "body": "Mild dehydration can feel like thirst, a dry or sticky mouth, darker urine, tiredness, a mild headache, or difficulty concentrating. You may also notice fewer trips to the bathroom. These signs do not prove dehydration on their own, but together they are a useful prompt to drink something.\n\nFor many healthy adults, responding to thirst and drinking regularly with meals is enough. During heat, exercise, illness, or a busy day, it helps to check in more deliberately."
+      },
+      {
+        "heading": "When dehydration becomes more serious",
+        "body": "More significant dehydration can cause dizziness, a rapid heartbeat, confusion, very dark urine, or passing little or no urine. Severe dehydration is a medical emergency. Signs can include weakness, confusion, sunken eyes, rapid breathing, or fainting.\n\nSeek urgent medical help if someone is confused, very drowsy, unable to keep fluids down, has not passed urine for many hours, or appears seriously unwell. Babies, young children, older adults, and people with chronic illness can become dehydrated more quickly."
+      },
+      {
+        "heading": "What to do for mild fluid loss",
+        "body": "For mild dehydration in a healthy adult, sipping water steadily is usually a sensible first step. If there has been vomiting, diarrhoea, or heavy sweating, an oral rehydration solution may be appropriate. Ask a pharmacist or clinician if you are unsure, especially for children or people with medical conditions.\n\nAvoid forcing large volumes quickly. Small, frequent drinks are often easier to tolerate."
+      }
+    ],
+    "takeaways": [
+      "Thirst, dry mouth, dark urine, tiredness, and headache can be early clues.",
+      "Dizziness, confusion, very little urine, or fainting need urgent medical attention.",
+      "Babies, older adults, and people with chronic illness can deteriorate faster.",
+      "Sip steadily; seek advice if vomiting, diarrhoea, or illness makes fluids difficult."
+    ],
+    "sources": [
+      {
+        "title": "Dehydration: symptoms and causes",
+        "publisher": "Mayo Clinic",
+        "url": "https://www.mayoclinic.org/diseases-conditions/dehydration/symptoms-causes/syc-20354086"
+      },
+      {
+        "title": "Dehydration",
+        "publisher": "NHS",
+        "url": "https://www.nhs.uk/conditions/dehydration/"
+      }
+    ]
+  },
+  {
+    "id": "urine-colour",
+    "title": "What urine colour can tell you",
+    "category": "Everyday",
+    "readMinutes": 3,
+    "summary": "Urine colour is a quick hydration clue for many people, but it is not a diagnosis. Learn what shades generally mean and what else can change the colour.",
+    "sections": [
+      {
+        "heading": "Pale straw is a common baseline",
+        "body": "For many healthy people, pale straw-coloured urine suggests a comfortable level of hydration. Darker yellow or amber urine can mean the urine is more concentrated, which may happen when you have had less fluid. First-morning urine is often darker because you have not drunk overnight.\n\nColour is only one clue. It can be affected by foods, vitamins, medicines, liver or kidney conditions, and other health factors."
+      },
+      {
+        "heading": "Things that can change the colour",
+        "body": "Some medicines and supplements, including high-dose vitamin B products, can make urine bright yellow. Beetroot, blackberries, and some food dyes can tint urine red or pink. Certain medicines can turn it orange or blue-green. Blood in the urine can also make it red or brown and should be checked by a clinician.\n\nDo not use urine colour alone to decide whether you are healthy or ill. If a colour change is unexplained, persistent, or comes with pain, fever, or other symptoms, seek medical advice."
+      },
+      {
+        "heading": "A practical check-in",
+        "body": "If your urine is darker than usual, try drinking a glass of water and see how things look later. If you are sweating heavily, in heat, or exercising, you may need more fluids and possibly electrolytes. If dark urine persists despite drinking, or you feel unwell, contact a healthcare professional."
+      }
+    ],
+    "takeaways": [
+      "Pale straw is a common sign of comfortable hydration.",
+      "First-morning urine is often darker and that can be normal.",
+      "Foods, vitamins, medicines, and health conditions can change colour.",
+      "Persistent dark, red, or brown urine deserves medical advice."
+    ],
+    "sources": [
+      {
+        "title": "Changes in urine: causes, symptoms and treatment",
+        "publisher": "Cleveland Clinic",
+        "url": "https://my.clevelandclinic.org/health/diseases/15357-urine-changes"
+      },
+      {
+        "title": "Water, drinks and hydration",
+        "publisher": "NHS",
+        "url": "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/water-drinks-nutrition/"
+      }
+    ]
+  },
+  {
+    "id": "exercise-hydration",
+    "title": "Hydration for exercise and sweaty days",
+    "category": "Movement",
+    "readMinutes": 5,
+    "summary": "Exercise raises fluid and electrolyte losses. A simple before-during-after plan can help, along with knowing the warning signs of drinking too much plain water.",
+    "sections": [
+      {
+        "heading": "Start reasonably hydrated",
+        "body": "You do not need to force large amounts of water before exercise. Drinking with your normal meals and sipping in the hour or two before activity is usually enough for many everyday sessions. If you are doing long or intense exercise in heat, plan ahead and follow guidance from a coach or sports health professional.\n\nA useful clue is urine colour earlier in the day. Very dark urine can be a prompt to drink, while pale straw suggests a more comfortable starting point."
+      },
+      {
+        "heading": "During and after activity",
+        "body": "For short, moderate workouts, water is often sufficient. For longer sessions, especially in heat, you may benefit from a drink that contains electrolytes. The American College of Sports Medicine notes that replacing fluids and electrolytes matters for longer or repeated exercise, and that drinking beyond thirst to \"stay ahead\" can be counterproductive.\n\nAfter exercise, water plus a normal meal can help replace losses. If you weigh yourself before and after a long session, each kilogram lost is roughly a litre of fluid that needs replacing. This is a rough estimate, not a precise prescription."
+      },
+      {
+        "heading": "Watch for overhydration",
+        "body": "Drinking excessive plain water during endurance activity can dilute sodium in the blood, a rare but serious condition called exercise-associated hyponatremia. Symptoms can include nausea, headache, confusion, bloating, and in severe cases seizures or collapse. If someone develops these symptoms during or after exercise, seek urgent medical help.\n\nUse thirst as a guide, avoid extreme forced drinking, and use electrolyte drinks appropriately for long, sweaty sessions."
+      }
+    ],
+    "takeaways": [
+      "Water is enough for most short, moderate workouts.",
+      "Long or hot sessions may need fluids plus electrolytes.",
+      "Roughly 1 kg of post-exercise weight loss represents about 1 litre of fluid.",
+      "Avoid drinking extreme amounts of plain water in a short time."
+    ],
+    "sources": [
+      {
+        "title": "Hydration and physical activity",
+        "publisher": "American College of Sports Medicine",
+        "url": "https://www.acsm.org/education-resources/trending-topics-resources/hydration"
+      },
+      {
+        "title": "Water and healthier drinks",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/index.html"
+      }
+    ]
+  },
+  {
+    "id": "heat-electrolytes",
+    "title": "Heat, sweat, and electrolytes",
+    "category": "Movement",
+    "readMinutes": 4,
+    "summary": "Hot and humid weather increases sweat losses. Learn how to adjust fluids, when electrolytes may help, and how to recognise heat illness.",
+    "sections": [
+      {
+        "heading": "Heat changes the maths",
+        "body": "When it is hot or humid, your body relies more on sweating to cool down. Sweat contains water and electrolytes, especially sodium. High humidity makes sweat evaporate more slowly, so cooling is less efficient and you may feel hotter at the same temperature.\n\nDrink regularly rather than waiting until you feel very thirsty. Keep water accessible, and plan outdoor activity for cooler parts of the day when possible."
+      },
+      {
+        "heading": "Do you need electrolytes?",
+        "body": "For everyday life and short activities, water and normal meals usually replace what you lose. Electrolyte drinks can be useful during prolonged sweating, intense exercise, or when a clinician recommends them. They are not automatically necessary for every hot day.\n\nBe cautious with salt tablets and highly concentrated electrolyte products. More sodium is not always better, and some people need to limit sodium for medical reasons. Ask a pharmacist or clinician if unsure."
+      },
+      {
+        "heading": "Recognise heat illness",
+        "body": "Heat exhaustion can cause headache, dizziness, nausea, intense thirst, heavy sweating, cramps, and tiredness. Move to a cool place, loosen clothing, sip fluids, and cool the skin. Heat stroke is an emergency: symptoms can include confusion, collapse, hot skin, and a very high temperature. Call emergency services and start cooling immediately.\n\nPeople at higher risk include older adults, young children, outdoor workers, athletes, and people with chronic illness. Never leave anyone in a parked car in hot weather."
+      }
+    ],
+    "takeaways": [
+      "Humidity makes cooling harder, so take extra care.",
+      "Water and meals are enough for most everyday heat exposure.",
+      "Electrolyte drinks can help during long, sweaty activity.",
+      "Confusion or collapse in heat is an emergency. Get help fast."
+    ],
+    "sources": [
+      {
+        "title": "Heat exhaustion and heatstroke",
+        "publisher": "NHS",
+        "url": "https://www.nhs.uk/conditions/heat-exhaustion-heatstroke/"
+      },
+      {
+        "title": "Heat and health",
+        "publisher": "World Health Organization",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health"
+      }
+    ]
+  },
+  {
+    "id": "coffee-tea-alcohol",
+    "title": "Coffee, tea, alcohol, and other drinks",
+    "category": "Myths",
+    "readMinutes": 4,
+    "summary": "Do caffeinated drinks dehydrate you? Does alcohol count? Here is a practical look at how different drinks fit into an everyday hydration routine.",
+    "sections": [
+      {
+        "heading": "Tea and coffee usually count",
+        "body": "For most people, tea and coffee contribute to daily fluid intake. Caffeine can have a mild diuretic effect, but moderate amounts are generally not enough to cancel out the fluid in the drink. The NHS notes that tea, coffee, and other drinks can count toward your fluid intake.\n\nModerate caffeine intake for healthy adults is often described as up to about 400 mg per day, but individual tolerance varies. Pregnancy, some medical conditions, and certain medications may call for lower limits. Follow personalized advice if you have it."
+      },
+      {
+        "heading": "Alcohol is different",
+        "body": "Alcohol can increase urine output, especially in larger amounts. It is not a good primary hydration drink. If you drink alcohol, alternating with water and keeping overall intake moderate can reduce the chance of feeling dehydrated.\n\nAlcohol also affects judgement, so it can be easy to forget fluids. Eat something, pace yourself, and have water available."
+      },
+      {
+        "heading": "Sugary and energy drinks",
+        "body": "Sugary drinks provide fluid but also added sugar and extra calories. Water is usually the better everyday choice. Energy drinks can contain high caffeine and sugar; they are not a routine hydration strategy, and they are not suitable for children.\n\nIf plain water is boring, try sparkling water, herbal tea, water with citrus, or a mix of still and sparkling water. The best drink is one you will actually reach for regularly."
+      }
+    ],
+    "takeaways": [
+      "Tea and coffee usually contribute to fluid intake.",
+      "Alcohol can increase fluid loss; alternate with water if you drink.",
+      "Sugary and energy drinks are not ideal everyday hydration.",
+      "Keep caffeine within a level that works for you and your health."
+    ],
+    "sources": [
+      {
+        "title": "Scientific opinion on the safety of caffeine",
+        "publisher": "European Food Safety Authority",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4102"
+      },
+      {
+        "title": "Water, drinks and hydration",
+        "publisher": "NHS",
+        "url": "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/water-drinks-nutrition/"
+      },
+      {
+        "title": "Tips on cutting down on alcohol",
+        "publisher": "NHS",
+        "url": "https://www.nhs.uk/live-well/alcohol-advice/tips-on-cutting-down-alcohol/"
+      }
+    ]
+  },
+  {
+    "id": "hydration-habits",
+    "title": "Build a hydration habit that sticks",
+    "category": "Habits",
+    "readMinutes": 4,
+    "summary": "Forget perfect streaks. Small cues, visible bottles, and gentle reminders can make drinking water a natural part of your day.",
+    "sections": [
+      {
+        "heading": "Anchor water to routines you already have",
+        "body": "Habits are easier when they attach to something you already do. Try a glass of water after waking, with meals, when you take a break, or after a bathroom visit. The goal is not to drink constantly; it is to create a few reliable moments when water is the easy choice.\n\nStart with one anchor and repeat it for a week before adding another. Small, boring consistency beats an ambitious plan that lasts two days."
+      },
+      {
+        "heading": "Make it visible and easy",
+        "body": "Put a refillable bottle where you work, study, or relax. Keep a glass near the kitchen sink. If water is out of sight, it is easier to forget. If your tap water tastes unpleasant, a filter or chilled water can help.\n\nYou can also use the app's quick-add buttons after meals or workouts. Logging should support awareness, not become a source of stress."
+      },
+      {
+        "heading": "Use reminders without letting them nag",
+        "body": "Choose a reminder interval that feels helpful rather than intrusive. An active window that matches your day, a snooze option, and reminders that pause after you reach your goal can all make alerts more welcome. If you find yourself ignoring them, increase the interval or narrow the window.\n\nHabits are personal. Some people like frequent prompts; others prefer two or three anchors and no alarms at all. Both can work."
+      },
+      {
+        "heading": "Track gently",
+        "body": "Tracking can build awareness, but it can also become rigid. Aim for a comfortable pattern over the week rather than a perfect daily score. If you miss a day, simply start again at the next meal or the next morning.\n\nHydration is one part of health, not a test of willpower. Food, sleep, movement, and medical care all matter too."
+      }
+    ],
+    "takeaways": [
+      "Attach water to existing routines like meals or breaks.",
+      "Keep a bottle visible and easy to refill.",
+      "Tune reminders so they help rather than nag.",
+      "Aim for consistency over a perfect daily score."
+    ],
+    "sources": [
+      {
+        "title": "Water, drinks and hydration",
+        "publisher": "NHS",
+        "url": "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/water-drinks-nutrition/"
+      },
+      {
+        "title": "Water and healthier drinks",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/index.html"
+      }
+    ]
+  }
+]
